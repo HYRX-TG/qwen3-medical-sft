@@ -32,5 +32,3 @@ tiktoken>=0.13.0
 # 其他
 python-dotenv>=1.2.2
 addict==2.4.0
-datasets==2.14.7
-modelscope==1.14.0
