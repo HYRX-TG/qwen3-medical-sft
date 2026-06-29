@@ -1,0 +1,24 @@
+# 模型权重、大文件，禁止上传
+Models/
+output/
+*.bin
+*.safetensors
+*.gguf
+*.pth
+*.ckpt
+
+# Python缓存文件
+__pycache__/
+*.pyc
+*.pyo
+
+# 日志、训练缓存
+swanlab/
+logs/
+*.log
+.huggingface/
+.cache/
+
+# Windows系统垃圾文件
+Thumbs.db
+.DS_Store
