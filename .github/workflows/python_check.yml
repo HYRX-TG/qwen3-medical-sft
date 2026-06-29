@@ -1,0 +1,33 @@
+name: Python环境依赖自动检测
+# 触发时机：push推送代码、PR合并代码都会自动运行
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  env_check:
+    runs-on: ubuntu-latest
+    steps:
+      # 1. 拉取仓库全部代码
+      - name: 拉取项目代码
+        uses: actions/checkout@v5
+      # 2. 配置Python3.11（和你本地版本统一）
+      - name: 配置Python3.11
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+          cache: "pip" # 缓存依赖加速
+      # 3. 安装全部依赖
+      - name: 安装requirements.txt所有依赖
+        run: pip install -r requirements.txt
+      # 4. 校验Python代码无语法错误
+      - name: 校验所有py文件语法
+        run: python -m compileall .
+      # 5. 基础运行测试（验证入口脚本可导入）
+      - name: 基础脚本导入测试
+        run: |
+          python -c "import data"
+          python -c "import train"
+          python -c "import inference"
