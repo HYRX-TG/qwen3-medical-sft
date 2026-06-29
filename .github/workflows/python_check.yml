@@ -1,10 +1,9 @@
 name: Python环境依赖自动检测
-# 触发时机：push推送代码、PR合并代码都会自动运行
+# 新增workflow_dispatch，网页可一键手动启动
 on:
   push:
     branches: [ main ]
-  pull_request:
-    branches: [ main ]
+  workflow_dispatch:
 
 jobs:
   env_check:
