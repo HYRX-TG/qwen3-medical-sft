@@ -41,18 +41,19 @@ split_idx = int(len(data_list) * 0.9)
 train_data = data_list[:split_idx]  # 从0到 split_idx,
 val_data = data_list[split_idx:]  # 从split_idx  到 end
 
+# 数据统一写入项目根目录下的 data/（相对脚本位置，避免受运行目录影响）
+_script_dir = os.path.dirname(os.path.abspath(__file__))
+_data_dir = os.path.join(os.path.dirname(_script_dir), 'data')
+os.makedirs(_data_dir, exist_ok=True)
+
 # 保存训练集
-with open('train.jsonl', 'w', encoding='utf-8') as f:
+with open(os.path.join(_data_dir, 'train.jsonl'), 'w', encoding='utf-8') as f:
     for item in train_data:
         json.dump(item, f, ensure_ascii=False)
         f.write('\n')
 # as f 把打开文件对象赋值给变量
-# open('train.jsonl', 'w', encoding='utf-8') 以写入方式 打开一个train.jsonl的文件，保存为utf-8的编码格式，中文
-# json.dump(item, f, ensure_ascii=False) 把字典转成 JSON 并直接写入文件
-# f.write('\n')， 写入一个换行符
-
 # 保存验证集
-with open('val.jsonl', 'w', encoding='utf-8') as f:
+with open(os.path.join(_data_dir, 'val.jsonl'), 'w', encoding='utf-8') as f:
     for item in val_data:
         json.dump(item, f, ensure_ascii=False)
         f.write('\n')

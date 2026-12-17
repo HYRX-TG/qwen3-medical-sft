@@ -142,12 +142,16 @@ if __name__ == "__main__":
     )
 
     # ---------- 准备数据 ----------
+    # 项目根目录 = src/ 的父目录；数据统一放 data/
     script_dir = os.path.dirname(os.path.abspath(__file__))
-    train_path = os.path.join(script_dir, "train.jsonl")
-    val_path = os.path.join(script_dir, "val.jsonl")
+    root_dir = os.path.dirname(script_dir)
+    data_dir = os.path.join(root_dir, "data")
+    train_path = os.path.join(data_dir, "train.jsonl")
+    val_path = os.path.join(data_dir, "val.jsonl")
 
-    train_new = "train_format.jsonl"
-    val_new = "val_format.jsonl"
+    # 转换后的格式文件也写入 data/，避免污染根目录
+    train_new = os.path.join(data_dir, "train_format.jsonl")
+    val_new = os.path.join(data_dir, "val_format.jsonl")
 
     if not os.path.exists(train_new):
         dataset_jsonl_transfer(train_path, train_new)

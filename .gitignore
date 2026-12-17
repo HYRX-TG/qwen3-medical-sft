@@ -1,6 +1,9 @@
 # 模型权重、大文件，禁止上传
+models/
 Models/
 output/
+data/train_format.jsonl
+data/val_format.jsonl
 *.bin
 *.safetensors
 *.gguf

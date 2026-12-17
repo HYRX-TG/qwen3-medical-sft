@@ -122,8 +122,12 @@ def run_single_test(model, tokenizer):
     print(f"助手回答:\n{response}")
 
 
-def run_batch_test(model, tokenizer, questions_file="sample_questions.json"):
+def run_batch_test(model, tokenizer, questions_file=None):
     """批量测试问题集"""
+    # 默认读取项目根目录下 data/ 的示例问题集
+    if questions_file is None:
+        _root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        questions_file = os.path.join(_root, "data", "sample_questions.json")
     # 读取问题集
     with open(questions_file, "r", encoding="utf-8") as f:
         questions = json.load(f)

@@ -26,10 +26,10 @@
 ### Quick Start
 ```bash
 pip install -r requirements.txt
-python data.py
-python download_model.py
-python train.py
-python inference.py
+python src/data.py
+python src/download_model.py
+python src/train.py
+python src/inference.py
 ```
 
 ---
@@ -51,18 +51,23 @@ python inference.py
 
 ## 项目结构
 ```plaintext
-├── data.py                    # 在线下载数据集
-├── download_model.py          # 下载 Qwen3-0.6B 模型
-├── train.py                   # 全参数微调脚本
-├── inference.py               # 批量推理脚本（支持 sample_questions.json）
-├── chat.py                    # 交互式对话界面
+├── src/                       # 源代码
+│   ├── data.py                # 在线下载数据集 → 输出到 data/
+│   ├── download_model.py      # 下载 Qwen3-0.6B 模型 → 输出到 models/
+│   ├── train.py               # 全参数微调脚本
+│   ├── inference.py           # 批量推理脚本
+│   └── chat.py                # 交互式对话界面
+├── data/                      # 数据
+│   ├── sample_questions.json  # 示例问题集（16个问题）
+│   ├── train.jsonl            # 训练集（需运行 src/data.py 生成）
+│   └── val.jsonl              # 验证集（需运行 src/data.py 生成）
+├── models/                    # 下载的模型（不上传）
+├── output/                    # 训练输出/检查点（不上传）
 ├── requirements.txt           # 依赖包列表
-├── README.md                  # 项目说明
-├── sample_questions.json      # 示例问题集（16个问题）
-├── train.jsonl                # 训练集（需运行 data.py 生成）
-├── val.jsonl                  # 验证集（需运行 data.py 生成）
-└── output/                    # 训练输出（检查点，不上传）
+└── README.md                  # 项目说明
 ```
+
+> 所有脚本用相对自身位置定位 `data/` 和 `models/`，从项目根目录运行即可。
 
 ---
 
@@ -75,18 +80,18 @@ pip install -r requirements.txt
 
 ### 2. 下载数据集
 ```bash
-python data.py
+python src/data.py
 ```
 
 ### 3. 下载预训练模型
 从 ModelScope 下载 Qwen3-0.6B 到本地 `./models/` 目录。
 ```bash
-python download_model.py
+python src/download_model.py
 ```
 
 ### 4. 全参数微调
 ```bash
-python train.py
+python src/train.py
 ```
 
 ### 训练参数说明
@@ -103,10 +108,10 @@ python train.py
 ### 5. 对话测试
 ```bash
 # 交互式对话
-python chat.py
+python src/chat.py
 
 # 批量测试（使用 sample_questions.json）
-python inference.py
+python src/inference.py
 ```
 
 ---

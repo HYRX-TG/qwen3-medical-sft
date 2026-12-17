@@ -3,9 +3,10 @@ from transformers import AutoModelForCausalLM, TrainingArguments, Trainer, DataC
 import torch
 import os
 
-# 获取脚本所在目录，并创建模型缓存路径
+# 模型缓存统一放项目根目录下的 models/（相对脚本位置）
 script_path = os.path.dirname(os.path.abspath(__file__))
-cache_path = os.path.join(script_path, "models")  # 在当前目录下创建一个叫models的文件夹
+root_path = os.path.dirname(script_path)
+cache_path = os.path.join(root_path, "models")
 
 # 在modelscope上下载Qwen模型到本地目录下
 model_dir = snapshot_download("Qwen/Qwen3-0.6B", cache_dir=cache_path, revision="master")
