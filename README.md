@@ -167,3 +167,13 @@ labels = [-100] * len(instruction["input_ids"]) + response["input_ids"]
 3. 显存优化技巧（梯度累积、梯度检查点、bf16）
 4. 从数据准备到模型部署的全链路实践
 5. 使用 SwanLab 进行训练监控与可视化分析
+
+<!-- RELATED-PROJECTS-BLOCK -->
+
+---
+
+## 相关项目
+
+- **strata-inference-tuning** — 训练完之后的推理部署与性能调优
+- **embroidery-agent** — 微调模型落地为企业客服 Agent 的完整案例
+- [个人主页与项目索引](https://github.com/HYRX-TG/HYRX-TG) · [技术博客](https://hyrx-tg.github.io/)
